@@ -41,10 +41,10 @@
 상세: [실험을 어떤 단계로 짤까](33차/실험-단계구조.md)
 
 ### [TinyLev기반] 장치는 TinyLev(Marzo 2017)·BigLev 계열 공개 모델을 16mm 소자에 맞춰 쓴다
-버린 대안: 회로 자료탐색 세션의 25개 평면+반사판·TC4427 병렬안(응답 없음, 미채택). TinyLev 기반은 AI가 제안했고 이후 실제 제작의 전제가 됐다.
-주체: AI 제안·본인 채택
-채택: 채택 (실제 제작으로 사용, 명시적 수락 발언은 원문 미확인)
-출처: raw/acoustic-levitation/2026-10-12_acoustic-levitation-plan-review.md; raw/acoustic-levitation/2026-04_materials-and-circuit-prep.md; raw/acoustic-levitation/2026-10-12_음향부양-회로설계-자료탐색.md
+버린 대안: 회로 자료탐색 세션의 25개 평면+반사판·TC4427 병렬안(응답 없음, 미채택). TinyLev는 팀이 주제 선정 때 본 유튜브 영상의 고정 링크로 접했고, AI는 그 뒤 사양 확인·자료 정리로 개입했다. 평면안은 실험 방법이 정해지기 전 아이디어 단계였다(본인 인터뷰 2026-10-21). 계획 심사 원자료의 "AI가 TinyLev임을 확인" 기록과는 미해결 충돌.
+주체: 본인·팀 발견·채택, AI 사양 확인
+채택: 채택
+출처: raw/acoustic-levitation/2026-10-12_acoustic-levitation-plan-review.md; raw/acoustic-levitation/2026-04_materials-and-circuit-prep.md; raw/acoustic-levitation/2026-10-12_음향부양-회로설계-자료탐색.md; 본인 인터뷰 2026-10-21
 상세: [장치를 어떤 설계를 바탕으로 만들까](33차/기반설계-TinyLev.md)
 
 ### [STL1.6배] 72개 장치는 10mm 소자용 공개 모델을 1.6배 확대해 만들었다
