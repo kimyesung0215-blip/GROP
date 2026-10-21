@@ -43,6 +43,7 @@ aliases:
 토큰: [{원장 토큰}]
 stage: {단계}
 status: 초안            ← 초안 / 검토 / 확정
+근거: 사용금지 — {이유}  ← 해당 시만. 넣으면 제목 바로 아래 경고 상자도 단다 (AGENTS.md 쓰기 8)
 updated: YYYY-MM-DD
 ---
 
