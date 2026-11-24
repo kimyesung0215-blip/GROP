@@ -41,6 +41,7 @@ GROP/
 |---|---|---|
 | 로봇손 제작 프로젝트 | [projects/robot-hand](projects/robot-hand/README.md) | 진행중 |
 | 한일공동수업 음향 부양 프로젝트 | [projects/acoustic-levitation](projects/acoustic-levitation/README.md) | 진행중 |
+| 영어Ⅰ SDGs 포스터 수행평가 | [projects/sdgs-poster](projects/sdgs-poster/README.md) | 에세이 시험 대기 |
 
 ## 운영 규칙
 
