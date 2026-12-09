@@ -186,6 +186,7 @@ AI는 계산·코드 초안·검토를 보조했다. 각 결정의 제안자와 
 - 공개 저장소: `kimyesung0215-blip/acoustic-levitator-suite`(34차 설계 뷰어·펌웨어, MIT), `kimyesung0215-blip/acoustic-levitation-phased-array-viz`(발표 시각화), `kimyesung0215-blip/AcousticSim`(시뮬레이터, 저장소 상태 미확인)
 - KiCad `Levitator_49CH_REV13_FINAL.kicad_pcb` (OneDrive 바탕화면 `음향 부양 전문`), Onshape `gpt_음향부양프레임`
 - 34차 계획 발표 `34차 한일공동수업 발표 6조 (5번째 발표).pdf`
+- 펌웨어 원본: [펌웨어/](펌웨어/) — [lev_7d](펌웨어/lev_7d.ino) · [lev_7e](펌웨어/lev_7e.ino) · [lev_7f](펌웨어/lev_7f.ino)(11/11~13 본 측정판) · [lev_7g](펌웨어/lev_7g/lev_7g.ino). 2026-12-09 볼트 루트 `Claude outputs/`에서 옮김(raw의 옛 경로 언급은 그대로 둠)
 
 ## 열린 항목
 

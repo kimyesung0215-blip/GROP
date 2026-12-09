@@ -41,9 +41,9 @@ updated: 2026-11-05
 
 | 원자료 | 반영한 부분 | 원문 상태 | 확인하지 못한 부분 |
 |---|---|---|---|
-| [98ch PCB·BOM](../../../private/projects/raw/acoustic-levitation/2026-10-12_98ch-array-pcb-bom.md) | [GAP120], [간격지배], [실측GAP], [개별캘리불요], "공차" | 원문 구간 | 16mm 재계산 |
-| [음향부양 프레임](../../../private/projects/raw/acoustic-levitation-frame/모름_음향부양프레임.md) | 방사면 간격 범위 | 일부 압축 | — |
-| [준비물 검토와 제작 시간](../../../private/projects/raw/acoustic-levitation-procurement-roadmap/모름_준비물검토와제작시간.md) | "4" 프레임 정렬, "7" 배열 간격 | 원문 | — |
+| [98ch PCB·BOM](../../../private/raw/acoustic-levitation/2026-10-12_98ch-array-pcb-bom.md) | [GAP120], [간격지배], [실측GAP], [개별캘리불요], "공차" | 원문 구간 | 16mm 재계산 |
+| [음향부양 프레임](../../../private/raw/acoustic-levitation-frame/모름_음향부양프레임.md) | 방사면 간격 범위 | 일부 압축 | — |
+| [준비물 검토와 제작 시간](../../../private/raw/acoustic-levitation-procurement-roadmap/모름_준비물검토와제작시간.md) | "4" 프레임 정렬, "7" 배열 간격 | 원문 | — |
 
 - **작성 범위:** 간격 값과 공차. 지지 구조는 [지지 구조](기구-지지구조.md), 발표 구성은 [발표 구성](발표-구성과시각화.md).
 
@@ -53,7 +53,7 @@ updated: 2026-11-05
 
 - **조건과 방법 (계산, 10mm 설계 시점):** k_min 80% 유지 한계 — 상하 간격 ±1.0mm, 상부 횡 오프셋 ±2.0mm, 소자 위상 개체차 σ 25°, 실장 높이 σ 0.7mm, 상부 기울기 ±3° 이상. 공칭 60 ±0.5mm, 횡 정렬 ±1mm, 평행도 ±1°, 실장 높이 ±0.3mm. 트랩 이동량 ≈ 간격 오차 × 0.57(조립 검증에 쓸 수 있음).
 - **관찰·결과:** 간격 3mm 오차에서 k_min 음수(트랩 소멸). 기울기는 상쇄되지만 간격 오차는 49개가 같은 방향으로 밀린다. 복합 "표준 조립"(간격 σ 1.0, 개체차 σ 20°) 최악 k_min 3%, 트랩 4.1mm 이동 — 평균만 보면 안 되는 근거.
-- **근거:** [98ch PCB·BOM](../../../private/projects/raw/acoustic-levitation/2026-10-12_98ch-array-pcb-bom.md) — [간격지배], "공차"
+- **근거:** [98ch PCB·BOM](../../../private/raw/acoustic-levitation/2026-10-12_98ch-array-pcb-bom.md) — [간격지배], "공차"
 
 ### 02. 같은 세션 — 맞추지 말고 재서 넣는다
 
@@ -71,7 +71,7 @@ updated: 2026-11-05
 
 - **예상과 달랐던 점:** 09-07~08 준비물 대화에서 AI가 프레임 정렬 예시로 60mm를 쓴 뒤 120mm 잠정안과 혼재를 인정하고, 최종 설계·실물 대조 전에는 특정 간격으로 출력하지 말자고 했다. 후속 검증 로드맵도 구버전 간격 60을 B0로 썼다(→ [16mm 재설계](소자-16mm재설계.md) 04).
 - **뒤따른 수정·다음 시도:** 프레임 조절 범위 60~180mm(본인 요청). 2학기 발표에서는 숫자를 빼고(본인) 후속 질문 대비로 둔다.
-- **근거:** [준비물 검토와 제작 시간](../../../private/projects/raw/acoustic-levitation-procurement-roadmap/모름_준비물검토와제작시간.md) — "4" 프레임 정렬, "7"; [음향부양 프레임](../../../private/projects/raw/acoustic-levitation-frame/모름_음향부양프레임.md); 본인 확인 10-16
+- **근거:** [준비물 검토와 제작 시간](../../../private/raw/acoustic-levitation-procurement-roadmap/모름_준비물검토와제작시간.md) — "4" 프레임 정렬, "7"; [음향부양 프레임](../../../private/raw/acoustic-levitation-frame/모름_음향부양프레임.md); 본인 확인 10-16
 - **관련 결정:** [GAP미정] → [decisions.md](../decisions.md)
 
 ### 05. 2026-11-04 — λ/2 정수배로 확정 (112.8mm)
@@ -84,7 +84,7 @@ updated: 2026-11-05
 - **예상과 달랐던 점:** 120mm가 잘 떴던 것은 우연이 아니었다 — 20℃ 기준 λ/2의 28.0배에 거의 정확히 맞았다
 - **그때의 해석과 고민:** AI가 처음 제시한 111.5mm는 20℃ 기준으로 계산한 오류였고, 실온을 받은 뒤 112.8로 정정했다. 실제 장치는 Q가 낮아 정수배를 조금 벗어나도 완전히 안 뜨지는 않으므로, 112.8이 안 되면 110~115mm를 1mm씩 쓸어 보는 쪽이 계산보다 확실하다(AI, 미검증)
 - **뒤따른 수정·다음 시도:** 실험 중 실온이 2℃ 이상 변하면 `SOUND_MPS`를 다시 고쳐야 한다. 각 GAP마다 `TOP_SHIFT_SLOTS` 0과 5를 둘 다 시험
-- **근거:** [원자료](../../../private/projects/raw/acoustic-levitation/2026-11-05_첫부양-드라이버소손-채널재배치.md) — "11-04 GAP을 λ/2 정수배로 조정"
+- **근거:** [원자료](../../../private/raw/acoustic-levitation/2026-11-05_첫부양-드라이버소손-채널재배치.md) — "11-04 GAP을 λ/2 정수배로 조정"
 - **관련 결정:** [GAP112.8] → [decisions.md](../decisions.md)
 
 ## 시행착오에서 다음 작업으로

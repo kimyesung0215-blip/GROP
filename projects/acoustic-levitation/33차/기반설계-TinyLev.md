@@ -32,10 +32,10 @@ updated: 2026-10-21
 
 | 원자료 | 반영한 부분 | 원문 상태 | 확인하지 못한 부분 |
 |---|---|---|---|
-| [회로설계 자료탐색](../../../private/projects/raw/acoustic-levitation/2026-10-12_음향부양-회로설계-자료탐색.md) | "결정", "시행착오", "확정된 수치" | 원문 | 영상 내용(검색 요약만) |
-| [실험 계획 심사 전략](../../../private/projects/raw/acoustic-levitation/2026-10-12_acoustic-levitation-plan-review.md) | "결정 사항" 4·6·7, "선행 연구 계보" | 원문 | — |
-| [재료·회로·부품 선정](../../../private/projects/raw/acoustic-levitation/2026-04_materials-and-circuit-prep.md) | 1-5, 1-6 | 원문 | — |
-| [TinyLev 자료 탐색](../../../private/projects/raw/72ch-phase-control/모름_72채널위상제어.md) | 참고 링크 | 미리보기만 | 영상 내용 |
+| [회로설계 자료탐색](../../../private/raw/acoustic-levitation/2026-10-12_음향부양-회로설계-자료탐색.md) | "결정", "시행착오", "확정된 수치" | 원문 | 영상 내용(검색 요약만) |
+| [실험 계획 심사 전략](../../../private/raw/acoustic-levitation/2026-10-12_acoustic-levitation-plan-review.md) | "결정 사항" 4·6·7, "선행 연구 계보" | 원문 | — |
+| [재료·회로·부품 선정](../../../private/raw/acoustic-levitation/2026-04_materials-and-circuit-prep.md) | 1-5, 1-6 | 원문 | — |
+| [TinyLev 자료 탐색](../../../private/raw/72ch-phase-control/모름_72채널위상제어.md) | 참고 링크 | 미리보기만 | 영상 내용 |
 
 - **작성 범위:** 기반 설계 선택까지. 16mm 소자는 [소자 선택](소자-V40AN16T.md), 전원·회로는 [전원과 신호](전원-신호구성.md).
 
@@ -61,7 +61,7 @@ updated: 2026-10-21
   - TinyLev를 "Miguel Andrade, 2017, 두 개의 트랜스듀서"라고 잘못 소개.
   - 소비 전력 0.2W = (10V)²/500Ω은 Vpp를 그대로 대입한 식.
 - **그때의 해석과 고민:** 원문에 기록 없음.
-- **근거:** [회로설계 자료탐색](../../../private/projects/raw/acoustic-levitation/2026-10-12_음향부양-회로설계-자료탐색.md) — "결정", "시행착오"
+- **근거:** [회로설계 자료탐색](../../../private/raw/acoustic-levitation/2026-10-12_음향부양-회로설계-자료탐색.md) — "결정", "시행착오"
 
 ### 02. 계획 단계 — 영상 속 반구 구조가 TinyLev였다
 
@@ -70,14 +70,14 @@ updated: 2026-10-21
 - **검토한 선택지:** 기반 플랫폼으로 TinyLev. 이 원자료는 "TinyLev 설계를 기반 플랫폼으로 삼기로 방향 설정"을 AI 정리로 적었다 — 유입은 팀(00 참조). 자료는 Instructables(UpnaLab, 27단계, STL 포함)와 배치 최적화 소프트웨어 OmniLev(AI 제안, 수용 불명확).
 - **조건과 방법:** AI가 인용한 사양 — 72개(반구당 36개, 6+12+18), 두 반구 간 약 52mm(~6파장), 구동 약 20V, 10W, 2.2 g/cm³ 이상. 계보 — BigLev(160% 확장, 16mm 소자, 최대 6.5 g/cm³), MightyLev(236개, 11.3 g/cm³). 원문 대조 안 함.
 - **그때의 해석과 고민:** 원문에 기록 없음.
-- **근거:** [실험 계획 심사 전략](../../../private/projects/raw/acoustic-levitation/2026-10-12_acoustic-levitation-plan-review.md) — 4·6·7, "선행 연구 계보", "시행착오·미결 사항"
+- **근거:** [실험 계획 심사 전략](../../../private/raw/acoustic-levitation/2026-10-12_acoustic-levitation-plan-review.md) — 4·6·7, "선행 연구 계보", "시행착오·미결 사항"
 
 ### 03. 2026-04 (추정) — 처음 본 자료는 TinyLev가 아니었다
 
 - **계기:** 재료 준비 중 본인이 Arduino Project Hub 링크를 보냈다: "이런 사이트가 네가 말하는 TinyLev 자료야?"
 - **관찰·결과:** AI: "이거 TinyLev 아니야. 그리고 이대로 따라하면 너 실험 못 함." 이유 — 9V 배터리 고정(전압 변인 불가), HC-SR04에서 떼어낸 소자(개체차), 학술 검증 없음, 평면 배열(Marzo 논문 기준 최적 대비 트랩 힘 약 2%). 단 Timer1 인터럽트 코드(OCR1A=200 → 80kHz 토글 → 40kHz)는 정확하다고 평가했다.
 - **뒤따른 수정·다음 시도:** Marzo의 Instructables 가이드와 원논문을 기준 자료로 정했다. 본인이 Instructables 링크를 다시 보내며 그 기준으로 재료표 수정을 요청했다.
-- **근거:** [재료·회로·부품 선정](../../../private/projects/raw/acoustic-levitation/2026-04_materials-and-circuit-prep.md) — 1-5, 1-6
+- **근거:** [재료·회로·부품 선정](../../../private/raw/acoustic-levitation/2026-04_materials-and-circuit-prep.md) — 1-5, 1-6
 
 ## 시행착오에서 다음 작업으로
 

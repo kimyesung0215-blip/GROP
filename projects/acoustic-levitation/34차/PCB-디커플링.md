@@ -40,10 +40,10 @@ updated: 2026-10-20
 
 | 원자료 | 반영한 부분 | 원문 상태 | 확인하지 못한 부분 |
 |---|---|---|---|
-| [98채널 위상배열 설계](../../../private/projects/raw/98ch-phased-array/2026-08-11_98채널_위상배열_설계.md) | "11", "15.4", "20.6" | 일부 원문 | — |
-| [98ch PCB·BOM](../../../private/projects/raw/acoustic-levitation/2026-10-12_98ch-array-pcb-bom.md) | [동일값병렬], ESL, "회로" | 원문 구간 | 결정 날짜 |
-| [49CH PCB DRC 미연결 분석](../../../private/projects/raw/acoustic-levitation/2026-08-17_49CH-PCB-DRC-미연결분석.md) | 풋프린트 목록 | 원문 | — |
-| [REV13 검증·발주](../../../private/projects/raw/acoustic-levitation/2026-08-31_49CH-PCB-REV13-검증발주.md) | 결정 5, 시행착오 20 | 원문 | — |
+| [98채널 위상배열 설계](../../../private/raw/98ch-phased-array/2026-08-11_98채널_위상배열_설계.md) | "11", "15.4", "20.6" | 일부 원문 | — |
+| [98ch PCB·BOM](../../../private/raw/acoustic-levitation/2026-10-12_98ch-array-pcb-bom.md) | [동일값병렬], ESL, "회로" | 원문 구간 | 결정 날짜 |
+| [49CH PCB DRC 미연결 분석](../../../private/raw/acoustic-levitation/2026-08-17_49CH-PCB-DRC-미연결분석.md) | 풋프린트 목록 | 원문 | — |
+| [REV13 검증·발주](../../../private/raw/acoustic-levitation/2026-08-31_49CH-PCB-REV13-검증발주.md) | 결정 5, 시행착오 20 | 원문 | — |
 
 - **작성 범위:** 디커플링 구성과 불일치. 패키지(0603/0805)는 [BOM 패키지](PCB-BOM패키지.md).
 
@@ -53,7 +53,7 @@ updated: 2026-10-20
 
 - **관찰·결과:** v4 부품표: 로컬 1µF 25V X7R 56 + 100nF 50V 56, 벌크 470µF 2, 세라믹 10µF 2. 같은 코드의 3D 모델: T1 IC당 2.2µF 2개, T2 2개 IC당 22µF, T3 보드당 220µF 2개.
 - **그때의 해석과 고민 (AI):** 모순 — 실제 임피던스·ESR·ESL·배선을 고려해 하나로 통일해야 한다. 다만 서로 다른 커패시터를 병렬하면 반공진이 "반드시" 생긴다는 단정은 적절하지 않다.
-- **근거:** [98채널 위상배열 설계](../../../private/projects/raw/98ch-phased-array/2026-08-11_98채널_위상배열_설계.md) — "11.2"~"11.5"
+- **근거:** [98채널 위상배열 설계](../../../private/raw/98ch-phased-array/2026-08-11_98채널_위상배열_설계.md) — "11.2"~"11.5"
 
 ### 02. 설계 세션 — 같은 값 두 개, 시험 지그 값은 기각
 
@@ -61,19 +61,19 @@ updated: 2026-10-20
 - **관찰·결과:** 원문 재확인 — "4.7µF + 0.1µF"는 스위칭 시간 측정용 시험 지그(Figure 4-1)의 값이지 디커플링 권장값이 아니다. 실제 애플리케이션 문구는 "부하 용량에 맞춰 값을 고르고 1.0µF를 제안".
 - **뒤따른 수정·다음 시도:** T1 4.7µF 0805 X7R 50V ×2/채널(동일값). 이종값은 반공진 피크가 엣지 knee(약 20MHz)와 겹쳐 임피던스가 오히려 오른다는 이유로 기각. 내압 50V.
 - **예상과 달랐던 점:** ESL 계산에서 0603 ×2 병렬 0.3nH만 넣고 TC4428 패키지 2.5nH를 빠뜨림 → 총 2.8nH, 전압 강하 17mV → 161mV.
-- **근거:** [98ch PCB·BOM](../../../private/projects/raw/acoustic-levitation/2026-10-12_98ch-array-pcb-bom.md) — [동일값병렬], 시행착오 "ESL 계산에서 패키지 인덕턴스 누락", "회로"
+- **근거:** [98ch PCB·BOM](../../../private/raw/acoustic-levitation/2026-10-12_98ch-array-pcb-bom.md) — [동일값병렬], 시행착오 "ESL 계산에서 패키지 인덕턴스 누락", "회로"
 
 ### 03. 2026-08-17 — 기판에는 100nF + 4.7µF
 
 - **관찰·결과:** 기판 파일 풋프린트: C_100nF 49, C_4.7uF 49, C_22uF 14, CP 220µF 2, C_10uF 1. 채널당 이종값 1개씩. 이후 REV13 BOM 매칭도 100nF(C14663)와 4.7µF(C69335)를 각각 매칭했다.
 - **예상과 달랐던 점:** 설계 세션의 결정(동일값 ×2)과 다르다. 어느 쪽이 먼저였는지, 왜 바뀌었는지는 원자료에 없다.
-- **근거:** [49CH PCB DRC 미연결 분석](../../../private/projects/raw/acoustic-levitation/2026-08-17_49CH-PCB-DRC-미연결분석.md) — "(가) 파일 직접 파싱"; [REV13 검증·발주](../../../private/projects/raw/acoustic-levitation/2026-08-31_49CH-PCB-REV13-검증발주.md) — 결정 5
+- **근거:** [49CH PCB DRC 미연결 분석](../../../private/raw/acoustic-levitation/2026-08-17_49CH-PCB-DRC-미연결분석.md) — "(가) 파일 직접 파싱"; [REV13 검증·발주](../../../private/raw/acoustic-levitation/2026-08-31_49CH-PCB-REV13-검증발주.md) — 결정 5
 - **관련 결정:** [디커플링불일치] → [decisions.md](../decisions.md)
 
 ### 04. REV13 대화 — 캡을 빼 보면
 
 - **관찰·결과:** 직렬저항 측정 중 디커플링 캡을 빼자 파형 위쪽만 뾰족해졌다. AI 설명: High 전환 때만 +15V에서 전류를 끌어오기 때문.
-- **근거:** [REV13 검증·발주](../../../private/projects/raw/acoustic-levitation/2026-08-31_49CH-PCB-REV13-검증발주.md) — 시행착오 20
+- **근거:** [REV13 검증·발주](../../../private/raw/acoustic-levitation/2026-08-31_49CH-PCB-REV13-검증발주.md) — 시행착오 20
 
 ## 시행착오에서 다음 작업으로
 
