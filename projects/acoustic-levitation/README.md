@@ -18,7 +18,7 @@ tags: [음향부양, 위상배열, TinyLev, V40AN16T, L298N, TC4428, AcousticSim
 
 **먼저 읽기: [STATE.md](STATE.md)** — 지금 참인 장치 사실·규약·설정 한 장
 
-결정 원장: [decisions.md](decisions.md) · 원자료 대응표: `private/projects/acoustic-levitation/sources.md`
+결정 원장: [decisions.md](decisions.md) · 원자료 대응표: [sources.md](../../private/projects/acoustic-levitation/sources.md) · 팀 실명표: [team.md](../../private/projects/acoustic-levitation/team.md)
 
 ## 읽는 법
 
@@ -104,7 +104,7 @@ tags: [음향부양, 위상배열, TinyLev, V40AN16T, L298N, TC4428, AcousticSim
 
 ### 33차 후속 검증과 컨택
 
-컨택 대상의 실명·연락처·회신 원문은 비공개 영역(`private/projects/acoustic-levitation/contact.md`)에만 둔다.
+컨택 대상의 실명·연락처·회신 원문은 비공개 영역([contact.md](../../private/projects/acoustic-levitation/contact.md))에만 둔다.
 
 | 파일 | 이 파일이 답하는 질문 |
 |---|---|

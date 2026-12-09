@@ -35,6 +35,8 @@ GROP/
 └── private/         ← 비공개 영역. 별도 비공개 저장소, 공개 쪽 git에서 제외
 ```
 
+규칙 문서: [AGENTS.md](AGENTS.md) · [docs/decisions.md](docs/decisions.md) · [ENTRY_SPEC](docs/ENTRY_SPEC.md) · [NOTE_SPEC](docs/NOTE_SPEC.md) · [SESSION_SPEC](docs/SESSION_SPEC.md) · [MIGRATION_PROMPT](docs/MIGRATION_PROMPT.md) · 비공개 영역 안내: [private/README.md](private/README.md)
+
 ## 프로젝트 목록
 
 | 프로젝트 | 폴더 | 상태 |
