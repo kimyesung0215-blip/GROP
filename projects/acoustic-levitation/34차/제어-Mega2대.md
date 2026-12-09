@@ -34,9 +34,9 @@ updated: 2026-10-20
 
 | 원자료 | 반영한 부분 | 원문 상태 | 확인하지 못한 부분 |
 |---|---|---|---|
-| [98채널 위상배열 설계](../../../private/raw/98ch-phased-array/2026-08-11_98채널_위상배열_설계.md) | "4"~"6", "15.1", "15.2", "20.3" | 일부 원문 | 펌웨어 실측 |
-| [REV13 검증·발주](../../../private/raw/acoustic-levitation/2026-08-31_49CH-PCB-REV13-검증발주.md) | 결정 8 | 대부분 원문 | — |
-| [98ch PCB·BOM](../../../private/raw/acoustic-levitation/2026-10-12_98ch-array-pcb-bom.md) | [Mega실드], 포트 맵, PIN_ROLE | 앞부분 압축 | 실드 제작 여부 |
+| [98채널 위상배열 설계](../../../private/projects/raw/98ch-phased-array/2026-08-11_98채널_위상배열_설계.md) | "4"~"6", "15.1", "15.2", "20.3" | 일부 원문 | 펌웨어 실측 |
+| [REV13 검증·발주](../../../private/projects/raw/acoustic-levitation/2026-08-31_49CH-PCB-REV13-검증발주.md) | 결정 8 | 대부분 원문 | — |
+| [98ch PCB·BOM](../../../private/projects/raw/acoustic-levitation/2026-10-12_98ch-array-pcb-bom.md) | [Mega실드], 포트 맵, PIN_ROLE | 앞부분 압축 | 실드 제작 여부 |
 
 - **작성 범위:** MCU 선택과 핀 배정. 펌웨어 구조는 [폴링 루프](펌웨어-폴링루프.md), 두 보드 동기는 [독립 클럭 탈락](동기-독립클럭탈락.md).
 
@@ -48,7 +48,7 @@ updated: 2026-10-20
 - **그때의 해석과 고민:** 본인 반박 근거: Ultraino — Mega 기반 드라이버, 64채널, 약 17Vpp 구형파, π/5 위상 분해능, 보드 연결로 확장, 40kHz.
 - **조건과 방법 (계산):** 16MHz / 40kHz = 400사이클/주기, 10스텝 → 40사이클·2.5µs/스텝. 포트 직접 쓰기로 49개 출력.
 - **예상과 달랐던 점:** 대화 중 Mega I/O를 86개라고 한 표현을 AI가 정정 — 디지털 54 + 아날로그 입력 16(디지털로 사용 가능).
-- **근거:** [98채널 위상배열 설계](../../../private/raw/98ch-phased-array/2026-08-11_98채널_위상배열_설계.md) — "5.1"~"5.5"
+- **근거:** [98채널 위상배열 설계](../../../private/projects/raw/98ch-phased-array/2026-08-11_98채널_위상배열_설계.md) — "5.1"~"5.5"
 - **관련 결정:** [Mega2대] → [decisions.md](../decisions.md)
 
 ### 02. 같은 대화 — 행마다 포트 하나
@@ -61,12 +61,12 @@ updated: 2026-10-20
 
 - **검토한 선택지:** 본인 질문 → AI: Mega 유지(결정론적 타이밍, Ultraino 실증), 라즈베리파이는 Linux 선점이라 부적합, ESP32는 v2 후보.
 - **실제로 한 일:** Mega는 기판 밖에 두고 J1~J7 IDC로 연결. 그래서 4MHz 클럭 동기는 PCB 수정이 필요 없다(AI 판단). ROLE 핀을 A15에 두면 PORTK 채널과 충돌 → D3·D4 등으로 옮기자는 AI 권고는 응답 없음.
-- **근거:** [REV13 검증·발주](../../../private/raw/acoustic-levitation/2026-08-31_49CH-PCB-REV13-검증발주.md) — 결정 8
+- **근거:** [REV13 검증·발주](../../../private/projects/raw/acoustic-levitation/2026-08-31_49CH-PCB-REV13-검증발주.md) — 결정 8
 
 ### 04. 설계 세션 — 점퍼선 98가닥 대신 실드
 
 - **관찰·결과:** 49개 신호가 Mega의 떨어진 세 구역(디지털 22~53 / A0~A14 / 6~12)에서 나와 점퍼선이면 보드당 49가닥, 총 98가닥 → 조립 오류 위험. AI가 Mega 실드 PCB 2장(세 번째 기판)을 제안해 채택 기록. PIN_ROLE = A15(개방=하부, GND=상부), PIN_SYNC = D2.
-- **근거:** [98ch PCB·BOM](../../../private/raw/acoustic-levitation/2026-10-12_98ch-array-pcb-bom.md) — [Mega실드], "포트 맵"
+- **근거:** [98ch PCB·BOM](../../../private/projects/raw/acoustic-levitation/2026-10-12_98ch-array-pcb-bom.md) — [Mega실드], "포트 맵"
 
 ## 시행착오에서 다음 작업으로
 

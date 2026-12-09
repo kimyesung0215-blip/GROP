@@ -45,4 +45,4 @@ tags: [SDGs, SDG12, 급식잔반, 탄원포스터, 성찰에세이]
 
 - [decisions.md](decisions.md) — 결정 원장
 - [essay-draft.md](essay-draft.md) — 에세이 초안과 암기 키워드
-- 비공개: [성찰에세이 준비 원자료](../../private/raw/sdgs-poster/2026-11-16_성찰에세이-준비.md)
+- 비공개: [성찰에세이 준비 원자료](../../private/projects/raw/sdgs-poster/2026-11-16_성찰에세이-준비.md)

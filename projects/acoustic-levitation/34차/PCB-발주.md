@@ -36,10 +36,10 @@ updated: 2026-10-20
 
 | 원자료 | 반영한 부분 | 원문 상태 | 확인하지 못한 부분 |
 |---|---|---|---|
-| [구매목록 검증·PCB 검토](../../../private/raw/acoustic-levitation-procurement/2026-09-12_구매목록검증_발주확정_PCB검토.md) | T12~T14, 2C, 4C | 원문 로그 | 09-14 이후 |
-| [REV13 검증·발주](../../../private/raw/acoustic-levitation/2026-08-31_49CH-PCB-REV13-검증발주.md) | 결정 3·4, 시행착오 11·12 | 대부분 원문 | 결제 여부 |
-| [49CH PCB REV12 발주 준비](../../../private/raw/pcb-rev12-order/모름_49CH_PCB_REV12_발주준비.md) | 장바구니, 발주 전 확인 항목 | 중간 압축 | — |
-| [음향부양 발주 (10-12)](../../../private/raw/acoustic-levitation-procurement/2026-10-12_음향부양_발주.md) | "기판은 이미 주문" | 일부 압축 | 주문 파일 |
+| [구매목록 검증·PCB 검토](../../../private/projects/raw/acoustic-levitation-procurement/2026-09-12_구매목록검증_발주확정_PCB검토.md) | T12~T14, 2C, 4C | 원문 로그 | 09-14 이후 |
+| [REV13 검증·발주](../../../private/projects/raw/acoustic-levitation/2026-08-31_49CH-PCB-REV13-검증발주.md) | 결정 3·4, 시행착오 11·12 | 대부분 원문 | 결제 여부 |
+| [49CH PCB REV12 발주 준비](../../../private/projects/raw/pcb-rev12-order/모름_49CH_PCB_REV12_발주준비.md) | 장바구니, 발주 전 확인 항목 | 중간 압축 | — |
+| [음향부양 발주 (10-12)](../../../private/projects/raw/acoustic-levitation-procurement/2026-10-12_음향부양_발주.md) | "기판은 이미 주문" | 일부 압축 | 주문 파일 |
 
 - **작성 범위:** PCB 제작 방식과 발주 시점. 부품 구매는 [구매 기준](구매-병목기준.md), 기판 결함은 [REV12 수정](PCB-REV12수정.md)·[SOIC 미러](PCB-SOIC미러.md).
 
@@ -50,7 +50,7 @@ updated: 2026-10-20
 - **검토한 선택지:** 본인 "내부 요소를 전부 우리가 납땜해야 해?" → AI가 JLCPCB / PCBWay / NextPCB 조사 → JLCPCB Economic. 근거: SMD 310개가 전부 뒷면, 부품 8종, 트랜스듀서 49개는 이미 DNP·exclude.
 - **조건과 방법 (옵션):** Via Tented(Epoxy Filled $54.74는 via-in-pad가 없어 "전혀 필요 없어") / HASL with lead(ENIG는 비용만) / 1oz / Flying Probe / Confirm Parts Placement Yes($0.45 — AI "45센트로 IC 98개 보험") / UPS Express Saver(AI가 처음 2~4주 저가 배송으로 추정했다가 "3주 걸릴 거라고 한 내 예상은 취소야").
 - **관찰·결과:** 견적 $73.15(Epoxy 포함) → $15.84(PCB) → PCB+PCBA $103.11 → 결제 화면 $104.88 + 배송 $10.02 = $114.90(할인 미적용). 부품비의 약 80%가 TC4428A.
-- **근거:** [REV13 검증·발주](../../../private/raw/acoustic-levitation/2026-08-31_49CH-PCB-REV13-검증발주.md) — 결정 3·4, 시행착오 11
+- **근거:** [REV13 검증·발주](../../../private/projects/raw/acoustic-levitation/2026-08-31_49CH-PCB-REV13-검증발주.md) — 결정 3·4, 시행착오 11
 - **관련 결정:** [PCBA] → [decisions.md](../decisions.md)
 
 ### 02. 2026-09-13 — "아직 발주하지 못했어"
@@ -58,19 +58,19 @@ updated: 2026-10-20
 - **당시 예상·가설 (AI):** 기판이 이미 나왔다는 전제로 테스트 8개 중 1번(트랜스듀서 피치)과 5번(빗살 전류 용량)을 "되돌릴 수 없음"으로 분류, "기판 이미 도착했어?" REV13 대화에서도 AI가 REV12가 발주된 것으로 착각("이미 만들어진 REV12를 그대로 쓸 수 있는가") → 본인 "기판은 아직 발주 전이야."
 - **그때의 해석과 고민:** 본인: "네 메모리는 pcb발주 완료겠지만, 사실 여러 이유로 아직 발주하지 못했어, 데이터는 그대로, 테스트가 끝나고 발주하는 게 옳을까? 시간적으로 늦어지긴 하겠지".
 - **뒤따른 수정·다음 시도:** AI: "기판을 아직 안 냈다는 게 판단을 완전히 뒤집어." 브레드보드 1채널 테스트는 기판이 필요 없고, 그 결과(채널당 전류 → 리브·척추 폭, 10Ω 소비전력 → 저항값, TC4428 발열 → 배치 간격)가 기판 설계값을 정한다. "테스트 후 발주가 맞고, 늦어지는 폭도 네 생각보다 작아." 부품은 TC4428이 가장 늦으니 지금 주문. 발주 시점별 시나리오: 9/14 즉시면 국경절 전 제작 가능하나 설계값 3개를 추측으로 고정 / 9/28~30이면 10/8 이후 착수.
-- **근거:** [구매목록 검증·PCB 검토](../../../private/raw/acoustic-levitation-procurement/2026-09-12_구매목록검증_발주확정_PCB검토.md) — T12, 4C; [REV13 검증·발주](../../../private/raw/acoustic-levitation/2026-08-31_49CH-PCB-REV13-검증발주.md) — 시행착오 12
+- **근거:** [구매목록 검증·PCB 검토](../../../private/projects/raw/acoustic-levitation-procurement/2026-09-12_구매목록검증_발주확정_PCB검토.md) — T12, 4C; [REV13 검증·발주](../../../private/projects/raw/acoustic-levitation/2026-08-31_49CH-PCB-REV13-검증발주.md) — 시행착오 12
 - **관련 결정:** [테스트후발주] → [decisions.md](../decisions.md)
 
 ### 03. 2026-09-14 — 할 일을 줄이다, 무엇을 올렸는지 모른다
 
 - **예상과 달랐던 점:** AI가 KiCad 파일 작업 4개 + 회로도 작성을 제시 → 본인 "기판은 만들 때 이미 몇 번을 교차검증했지 않아? 테스트 없이 더 봐야 하는 내용이 있는게 더 이상한데.." → AI: 피치·F1 작업은 "내가 없는 일을 만들었어", 회로도는 "철회할게". 남은 것: C99 비아와 1채널 courtyard. 본인 "마지막 수정이 v11이엇나?" → AI "확실하지 않아". JLCPCB에 올린 파일을 찾지 못해 후보 2개(REV12/원본)를 비교 — REV12가 더 진행된 버전이고 업로드본도 REV12일 "가능성이 매우 높아"(추정).
-- **근거:** [구매목록 검증·PCB 검토](../../../private/raw/acoustic-levitation-procurement/2026-09-12_구매목록검증_발주확정_PCB검토.md) — T13, T14
+- **근거:** [구매목록 검증·PCB 검토](../../../private/projects/raw/acoustic-levitation-procurement/2026-09-12_구매목록검증_발주확정_PCB검토.md) — T13, T14
 
 ### 04. 그 뒤 — REV13_FINAL 주문
 
 - **실제로 한 일:** SOIC 미러 → REV13, IDC 미러 → 앞면 실장, 100nF·4.7µF → 0805 반영. REV13_FINAL 주문(본인 확인 10-15). 10-12 다른 대화에서 본인 "기판은 이미 주문했다", 트랜스듀서 외 전자 부품도 발주 완료.
 - **관찰·결과 (REV13_FINAL 검사):** 2층 FR4 150×150mm, 1.6mm, 1oz, 단락 0, 미연결 0, SOIC 방향 오류 0/49.
-- **근거:** [음향부양 발주 (10-12)](../../../private/raw/acoustic-levitation-procurement/2026-10-12_음향부양_발주.md); [REV13 검증·발주](../../../private/raw/acoustic-levitation/2026-08-31_49CH-PCB-REV13-검증발주.md) — "기판 (REV13_FINAL 기준)"
+- **근거:** [음향부양 발주 (10-12)](../../../private/projects/raw/acoustic-levitation-procurement/2026-10-12_음향부양_발주.md); [REV13 검증·발주](../../../private/projects/raw/acoustic-levitation/2026-08-31_49CH-PCB-REV13-검증발주.md) — "기판 (REV13_FINAL 기준)"
 - **관련 결정:** [REV13주문] → [decisions.md](../decisions.md)
 
 ## 시행착오에서 다음 작업으로

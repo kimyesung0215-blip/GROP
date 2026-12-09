@@ -42,10 +42,10 @@ updated: 2026-10-20
 
 | 원자료 | 반영한 부분 | 원문 상태 | 확인하지 못한 부분 |
 |---|---|---|---|
-| [49CH PCB DRC 미연결 분석](../../../private/raw/acoustic-levitation/2026-08-17_49CH-PCB-DRC-미연결분석.md) | 전체 | 원문 | DRC 리포트 원문 |
-| [PCB REV12 수정](../../../private/raw/pcb-rev12-update/2026-08-16_PCB_REV12_수정.md) | 전체 | 일부 원문, 중간 압축 | KiCad 공식 DRC |
-| [49CH PCB REV12 발주 준비](../../../private/raw/pcb-rev12-order/모름_49CH_PCB_REV12_발주준비.md) | 결정, 시행착오 | 중간 압축 | 날짜 |
-| [REV13 검증·발주](../../../private/raw/acoustic-levitation/2026-08-31_49CH-PCB-REV13-검증발주.md) | 결정 1·2, 시행착오 1·2·5·6·13 | 대부분 원문 | — |
+| [49CH PCB DRC 미연결 분석](../../../private/projects/raw/acoustic-levitation/2026-08-17_49CH-PCB-DRC-미연결분석.md) | 전체 | 원문 | DRC 리포트 원문 |
+| [PCB REV12 수정](../../../private/projects/raw/pcb-rev12-update/2026-08-16_PCB_REV12_수정.md) | 전체 | 일부 원문, 중간 압축 | KiCad 공식 DRC |
+| [49CH PCB REV12 발주 준비](../../../private/projects/raw/pcb-rev12-order/모름_49CH_PCB_REV12_발주준비.md) | 결정, 시행착오 | 중간 압축 | 날짜 |
+| [REV13 검증·발주](../../../private/projects/raw/acoustic-levitation/2026-08-31_49CH-PCB-REV13-검증발주.md) | 결정 1·2, 시행착오 1·2·5·6·13 | 대부분 원문 | — |
 
 - **작성 범위:** REV12까지의 결함 수정. 뒷면 풋프린트 미러와 REV13은 [SOIC 미러](PCB-SOIC미러.md), 부품 패키지는 [BOM 패키지](PCB-BOM패키지.md), 디커플링은 [디커플링](PCB-디커플링.md), 발주는 [PCB 발주](PCB-발주.md).
 
@@ -56,19 +56,19 @@ updated: 2026-10-20
 - **계기:** 본인: "다음 pcb파일에서 미연결 항목이 생겼는데 원인을 찾아 줘. 경고가 상당히 많은데 이유를 모르겠네, 전체 구조랑 배선 이해할 수 있을까?" 스크린샷: 오류 1(영역 [GND] on B.Cu ×2), 경고 203+.
 - **관찰·결과 (AI 래스터 계산, B.Cu만):** C99 GND 패드 (17.60, 25.50) 주변 약 21mm² 섬이 CH01_IN 배선, +15V 리브 코너·스터브, CH00_TD_B 대각선에 둘러싸여 GND 비아 없이 고립. 14개 벌크캡 중 C99만. 수정안: (16.95, 27.30)에 GND 비아 1개.
 - **예상과 달랐던 점 (원자료 정리 때 드러난 오류):** "대부분은 GND 패드/비아가 안에 있어서"라고 썼지만 계산상 114개 조각이 GND 항목을 포함하지 않았다. `island_removal_mode 0`을 "전부 유지"로 설명했지만 KiCad 문서상 0은 "항상 제거"다. "모든 풋프린트가 board_only"도 실제 360/378. F.Cu는 계산하지 않고 단정. 경고 원인으로 courtyard 없는 풋프린트 318개를 들었으나 DRC 리포트는 보지 않았다.
-- **근거:** [49CH PCB DRC 미연결 분석](../../../private/raw/acoustic-levitation/2026-08-17_49CH-PCB-DRC-미연결분석.md) — "결정" 1·2, "시행착오·정정" 3~6
+- **근거:** [49CH PCB DRC 미연결 분석](../../../private/projects/raw/acoustic-levitation/2026-08-17_49CH-PCB-DRC-미연결분석.md) — "결정" 1·2, "시행착오·정정" 3~6
 
 ### 02. REV9 ~ REV11 (다른 대화) — 하나 고치면 하나 남는다
 
 - **관찰·결과:** 자체 연결 검사는 미연결 0이었지만 KiCad에서 존을 다시 채우자 GND 분리·열 방출 스포크 오류가 새로 나왔다(자체 검사가 존 채움을 재현 못 함). J1 핀 8 열 방출 오류를 고치자 경고가 597 → 213개로 줄었으나 B.Cu GND 미연결 1건은 남았다. `island_removal_mode 0` 적용으로는 안 풀렸다 — 그 섬에 C99 GND 패드가 들어 있어 빈 섬이 아니었다. DRC가 (0.5, 0.5) 같은 좌표를 보여 줬는데, 그건 끊긴 지점이 아니라 두 존의 대표 좌표라 그 자리에 점퍼를 추가하지 않기로 했다. REV11은 "남은 GND 오류를 대상으로 수정한 검증 대기 후보본"으로 정정.
-- **근거:** [49CH PCB REV12 발주 준비](../../../private/raw/pcb-rev12-order/모름_49CH_PCB_REV12_발주준비.md) — "시행착오와 철회된 판단" 앞 4개
+- **근거:** [49CH PCB REV12 발주 준비](../../../private/projects/raw/pcb-rev12-order/모름_49CH_PCB_REV12_발주준비.md) — "시행착오와 철회된 판단" 앞 4개
 
 ### 03. 같은 시기 — "4층으로 간다"를 거두다
 
 - **당시 예상·가설 (AI, 파일을 보기 전):** +15V 빗살이 GND를 조각낸다 → "4층으로 간다 (권장)". "회로도 없이 PCB만 그리고 있다"(CRITICAL 1).
 - **관찰·결과:** B.Cu GND 주 섬 16,091mm²(99.86%), 좌우 여백으로 연결. 넷 251개가 전 패드에 연결, 49채널 넷 구조 49/49 동일.
 - **뒤따른 수정·다음 시도:** AI: "내가 강하게 주장한 형태로는 틀렸으니 철회할게", "'2층은 성능 포기'라고까지 말한 건 과했어. 취소할게." 남은 권고: TC4428 GND와 디커플링 GND가 다른 밴드에 있어 국소 루프가 길다 → 리브 위아래 GND 스티칭 비아 쌍(반영 미확인). 본인은 층수에 대해 따로 답하지 않고 2층으로 진행.
-- **근거:** [REV13 검증·발주](../../../private/raw/acoustic-levitation/2026-08-31_49CH-PCB-REV13-검증발주.md) — 결정 1, 시행착오 1·2; [49CH PCB REV12 발주 준비](../../../private/raw/pcb-rev12-order/모름_49CH_PCB_REV12_발주준비.md) — "회로도 없이…", "+15 V 빗살이…"
+- **근거:** [REV13 검증·발주](../../../private/projects/raw/acoustic-levitation/2026-08-31_49CH-PCB-REV13-검증발주.md) — 결정 1, 시행착오 1·2; [49CH PCB REV12 발주 준비](../../../private/projects/raw/pcb-rev12-order/모름_49CH_PCB_REV12_발주준비.md) — "회로도 없이…", "+15 V 빗살이…"
 - **관련 결정:** [2층유지] → [decisions.md](../decisions.md)
 
 ### 04. REV12 — 비아 하나 대신 커패시터 7개를 돌리다
@@ -77,13 +77,13 @@ updated: 2026-10-20
 - **실제로 한 일:** REV12에 C안: C99·C101·C103·C105·C107·C109·C111 180° 회전, 좌측 리브·스터브 x = 14.4 → 17.6. B안은 안 함. 본인 요청은 "지금 수정한 결과만 줘봐".
 - **관찰·결과:** GND 연결 회복, H3 최근접 구리 6.443 → 7.71mm. H1~H4에 F.Cu/B.Cu Rule Area 8개(16각형, 꼭짓점 반경 7.14mm, 유효 7.003mm). REV13 대화의 AI는 키프아웃을 "내가 요청한 것도 아닌데 … 좋은 판단"이라고 평가. 오래된 채움 32블록 제거 → 본인이 KiCad에서 다시 채움.
 - **예상과 달랐던 점:** 이 작업 환경에 KiCad가 없어 공식 DRC·재채움을 못 했다 → "KiCad 재채움·DRC 전 발주 후보본입니다." 09-14 다른 세션의 AI가 "REV12도 C99 안 고쳐짐"이라고 한 것은 오판(원장).
-- **근거:** [PCB REV12 수정](../../../private/raw/pcb-rev12-update/2026-08-16_PCB_REV12_수정.md) — 결정 1~5, "검증 결과"; [REV13 검증·발주](../../../private/raw/acoustic-levitation/2026-08-31_49CH-PCB-REV13-검증발주.md) — 결정 2
+- **근거:** [PCB REV12 수정](../../../private/projects/raw/pcb-rev12-update/2026-08-16_PCB_REV12_수정.md) — 결정 1~5, "검증 결과"; [REV13 검증·발주](../../../private/projects/raw/acoustic-levitation/2026-08-31_49CH-PCB-REV13-검증발주.md) — 결정 2
 - **관련 결정:** [C99회전] → [decisions.md](../decisions.md)
 
 ### 05. 남은 문제들
 
 - **관찰·결과:** courtyard 60/378(뒷면 318개 겹침 검사 불완전). REV10에서 DRC 실크 경고를 줄이려 뒷면 SMD 실크를 B.SilkS → B.Fab으로 옮겼는데 B.Fab은 제조되지 않아 IC 핀 1·극성 표시가 기판에 안 나온다 → 복구 제안(완료 기록 없음). 실크 글자 0.9mm는 JLCPCB 최소 1.0mm 미달 → 1.2mm로 수정(SILK_B). KiCad DRC는 제조사 최소 글자 높이를 검사하지 않는다.
-- **근거:** [49CH PCB REV12 발주 준비](../../../private/raw/pcb-rev12-order/모름_49CH_PCB_REV12_발주준비.md) — "뒷면 실크를 B.Fab으로…"; [REV13 검증·발주](../../../private/raw/acoustic-levitation/2026-08-31_49CH-PCB-REV13-검증발주.md) — 시행착오 13
+- **근거:** [49CH PCB REV12 발주 준비](../../../private/projects/raw/pcb-rev12-order/모름_49CH_PCB_REV12_발주준비.md) — "뒷면 실크를 B.Fab으로…"; [REV13 검증·발주](../../../private/projects/raw/acoustic-levitation/2026-08-31_49CH-PCB-REV13-검증발주.md) — 시행착오 13
 
 ## 시행착오에서 다음 작업으로
 

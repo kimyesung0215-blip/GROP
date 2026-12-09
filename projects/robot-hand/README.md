@@ -14,9 +14,9 @@ InMoov hand i2를 바탕으로 텐던 구동 로봇손을 출력·조립하고, 
 
 **먼저 읽기: [STATE.md](STATE.md)** — 지금 참인 장치 사실·실험 조건·제작 일정 한 장
 
-결정 원장: [decisions.md](decisions.md) · 영상 목록: [영상목록](../../private/raw/robot-hand/영상목록.md) · 공통/개인 보고서 자료: `private/work/robot-hand/` · 세션 인계서: [00_인계_프로젝트세션용](../../private/work/robot-hand/00_인계_프로젝트세션용.md)
+결정 원장: [decisions.md](decisions.md) · 영상 목록: [영상목록](../../private/projects/raw/robot-hand/영상목록.md) · 공통/개인 보고서 자료: `private/work/robot-hand/` · 세션 인계서: [00_인계_프로젝트세션용](../../private/work/robot-hand/00_인계_프로젝트세션용.md)
 
-> 이관 메모 (2026-10-10): 2026-08~09 구간은 컨텍스트가 압축돼 **원문이 아니라 AI 요약본**만 남아 있다. 그 구간에서 온 수치와 판단 주체는 `확인필요`로 본다. 로봇손 세션을 한 프로젝트로 묶으려던 기록: [11/11](../../private/raw/robot-hand/2026-11-11_로봇손세션검색과프로젝트통합시도.md) · [11/16](../../private/raw/robot-hand/2026-11-16_로봇손_프로젝트분류_언급.md)
+> 이관 메모 (2026-10-10): 2026-08~09 구간은 컨텍스트가 압축돼 **원문이 아니라 AI 요약본**만 남아 있다. 그 구간에서 온 수치와 판단 주체는 `확인필요`로 본다. 로봇손 세션을 한 프로젝트로 묶으려던 기록: [11/11](../../private/projects/raw/robot-hand/2026-11-11_로봇손세션검색과프로젝트통합시도.md) · [11/16](../../private/projects/raw/robot-hand/2026-11-16_로봇손_프로젝트분류_언급.md)
 > 기록 메모 (2026-12-08): 로봇손은 세션보다 **실험 영상과 본인 기억**에 시행착오가 많다. 영상 구간은 프레임 추정이고, 영상 없는 날의 작업은 아직 비어 있다.
 
 ## 읽는 법
@@ -60,7 +60,7 @@ InMoov hand i2를 바탕으로 텐던 구동 로봇손을 출력·조립하고, 
 
 ## 선행연구
 
-선행연구를 제시하고 자체 설계를 구체화한 원자료: [생체모방 케이블 구동 구체화](../../private/raw/robot-hand/2026-11-16_생체모방_케이블구동_로봇손_구체화.md). 교과 연계 탐구 원자료: [생명과학 스토리보드](../../private/raw/robot-hand/2026-11-06_생명과학연계와사과파지_세션원자료.md) · 미적분은 [결과-측정](실험/결과-측정.md) 03.
+선행연구를 제시하고 자체 설계를 구체화한 원자료: [생체모방 케이블 구동 구체화](../../private/projects/raw/robot-hand/2026-11-16_생체모방_케이블구동_로봇손_구체화.md). 교과 연계 탐구 원자료: [생명과학 스토리보드](../../private/projects/raw/robot-hand/2026-11-06_생명과학연계와사과파지_세션원자료.md) · 미적분은 [결과-측정](실험/결과-측정.md) 03.
 
 - Kimata, Suenaga, Ikemoto (2026), *Development of a biomimetic robot hand with faithful bone reproduction and simplified soft-tissue constraints*, Artif Life Robotics 31:356-364 — 3D 프린팅 뼈 형상 + 실리콘 멤브레인(0.5mm) 인대, 16 텐던 공압 구동, 8자유도, Markforged Onyx 출력. 50g 하중 처짐 29mm → 보강 시 16mm
 - FLLEX Robotic Hand v2 (한국기술교육대 IRIM Lab) — 15DOF, 손가락당 3DOF, 베어링·핀 없는 구조, 1.81kg, 자체 제작 15축 모터 컨트롤러

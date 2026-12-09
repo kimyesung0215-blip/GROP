@@ -41,8 +41,8 @@ updated: 2026-10-20
 
 | 원자료 | 반영한 부분 | 원문 상태 | 확인하지 못한 부분 |
 |---|---|---|---|
-| [REV13 검증·발주](../../../private/raw/acoustic-levitation/2026-08-31_49CH-PCB-REV13-검증발주.md) | 결정 5·7, 시행착오 9·10·14·15·18, 랜드 치수 | 대부분 원문 | JLCPCB 최종 BOM 화면 |
-| [구매목록 검증·PCB 검토](../../../private/raw/acoustic-levitation-procurement/2026-09-12_구매목록검증_발주확정_PCB검토.md) | T16 IPC 비교, 4D 풋프린트 목록 | 원문 로그 | IPC 원문 대조 |
+| [REV13 검증·발주](../../../private/projects/raw/acoustic-levitation/2026-08-31_49CH-PCB-REV13-검증발주.md) | 결정 5·7, 시행착오 9·10·14·15·18, 랜드 치수 | 대부분 원문 | JLCPCB 최종 BOM 화면 |
+| [구매목록 검증·PCB 검토](../../../private/projects/raw/acoustic-levitation-procurement/2026-09-12_구매목록검증_발주확정_PCB검토.md) | T16 IPC 비교, 4D 풋프린트 목록 | 원문 로그 | IPC 원문 대조 |
 
 - **작성 범위:** BOM·CPL·패키지. 디커플링 구성 자체는 [디커플링](PCB-디커플링.md), 풋프린트 미러는 [SOIC 미러](PCB-SOIC미러.md).
 
@@ -52,7 +52,7 @@ updated: 2026-10-20
 
 - **실제로 한 일:** 100nF C14663(50V X7R 0603) 자동 / 4.7µF 자동 C19666(16V) → C69335(25V X5R 0603) 교체 — AI: 16V는 DC 바이어스로 용량 급감 / 22µF C12891(25V X5R 1206) / SS34 C8678 / 10R C17903(1206 ±1% 250mW, 처음 Qty 0 → 직접 Select) / 10k C25804(0603) / TC4428A C5804611(SOIC-8, Extended, $55.31, 부품비의 약 80%).
 - **검토한 선택지:** C115 원래 C19702(10µF 10V) — AI: "15V 레일에 10V 정격은 … 정격 초과". 0603 25V 10µF 후보 없음 → 본인 "통일해도 돼? 그냥 없에?" → AI 통일 추천(벌크 758µF 중 1.3%) → 본인 "두 번째랑 같은 모델로 하라는거지?" 수용.
-- **근거:** [REV13 검증·발주](../../../private/raw/acoustic-levitation/2026-08-31_49CH-PCB-REV13-검증발주.md) — 결정 5
+- **근거:** [REV13 검증·발주](../../../private/projects/raw/acoustic-levitation/2026-08-31_49CH-PCB-REV13-검증발주.md) — 결정 5
 
 ### 02. 같은 대화 — 빈 패드, 넘친 좌표, 근거 없는 패키지
 
@@ -73,7 +73,7 @@ updated: 2026-10-20
 ### 04. 09-14 — 랜드가 바깥으로 밀려 있다 (AI 비교)
 
 - **관찰·결과:** SOIC-8 행 간격 ±2.7 대 표준 ±2.475, 패드 0.65×1.6 대 0.6×1.95; 1206 패드 중심 ±1.6 대 ±1.4625. "전부 바깥으로 밀려 있고 안쪽 랜드가 부족해", "치명적이진 않지만 311개 × 2보드에서 불량률이 올라가." IPC 원문 대조는 없음(확인필요).
-- **근거:** [구매목록 검증·PCB 검토](../../../private/raw/acoustic-levitation-procurement/2026-09-12_구매목록검증_발주확정_PCB검토.md) — T16, 4D
+- **근거:** [구매목록 검증·PCB 검토](../../../private/projects/raw/acoustic-levitation-procurement/2026-09-12_구매목록검증_발주확정_PCB검토.md) — T16, 4D
 
 ## 시행착오에서 다음 작업으로
 
